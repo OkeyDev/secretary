@@ -1,0 +1,52 @@
+services:
+  site:
+    build: ./src
+    image: secretary
+    env_file: .env
+    command: python3 manage.py runserver 0.0.0.0:8000
+
+    depends_on:
+      - db
+
+    ports:
+      - 8000:8000
+
+    networks:
+      - secretary
+
+  bot: 
+    build: ./src
+    image: secretary
+    env_file: .env
+    command: python3 -m bot.main
+
+    depends_on:
+      - site
+
+    networks:
+      - secretary
+
+  db:
+    image: postgres
+    env_file: .env
+
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres_user -d postgres_db" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+    ports:
+      - 5432:5432
+
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - secretary
+
+volumes:
+  postgres-data:
+
+networks:
+  secretary:
+    external: false
