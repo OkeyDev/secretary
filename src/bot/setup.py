@@ -1,7 +1,7 @@
 from aiogram import Bot, Dispatcher
 from asgiref.sync import async_to_sync
 
-from core.services.channels import (
+from bot.services.channels import (
     BotServiceProtocol,
     ChannelService,
     TelegramChannelService,

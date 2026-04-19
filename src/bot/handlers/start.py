@@ -4,7 +4,7 @@ from aiogram import F, Router, types
 from aiogram.filters import CommandStart
 from asgiref.sync import sync_to_async
 
-from core.services.channels import TelegramChannelService
+from bot.services.channels import TelegramChannelService
 
 router = Router()
 

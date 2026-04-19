@@ -2,7 +2,7 @@ import uuid
 from dataclasses import dataclass
 from typing import Protocol
 
-from core.models import Channel, Message, User
+from bot.models import Channel, Message, User
 
 
 @dataclass

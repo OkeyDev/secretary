@@ -1,3 +1,7 @@
 from django.contrib import admin
 
-# Register your models here.
+from bot.models import Channel, Message, User
+
+admin.site.register(User)
+admin.site.register(Channel)
+admin.site.register(Message)

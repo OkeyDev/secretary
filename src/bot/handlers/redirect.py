@@ -1,7 +1,7 @@
 from aiogram import F, Router, types
 from asgiref.sync import sync_to_async
 
-from core.services.channels import MessageInfo, TelegramChannelService
+from bot.services.channels import MessageInfo, TelegramChannelService
 
 router = Router()
 
